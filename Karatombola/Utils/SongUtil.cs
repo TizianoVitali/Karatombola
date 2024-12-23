@@ -41,8 +41,5 @@ namespace Karatombola
                 Console.WriteLine($"Errore durante la lettura del file: {ex.Message}");
             }
         }
-
-
-
     }
 }

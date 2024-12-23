@@ -37,21 +37,6 @@
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
 
-            <!-- <Button
-                Padding="50"
-                x:Name="btn_k80"
-                FontSize="80"
-                Text="'80"
-                FontFamily="DoyleRegular"
-                BackgroundColor="Transparent"
-                BorderWidth="6"
-                BorderColor="Black"
-                CornerRadius="0"
-                Clicked="OnChoseClick"
-                Grid.Row="0"
-                Grid.Column="0"
-                IsEnabled="False"/> -->
-
             <ImageButton
                 x:Name="btn_k80"
                 HeightRequest="500"
@@ -64,8 +49,7 @@
                 BorderColor="Black"
                 Grid.Row="0"
                 Grid.Column="0"
-                Clicked="OnChoseClick"
-                IsEnabled="false">
+                Clicked="OnChoseClick">
             </ImageButton>
 
             <Button
@@ -78,26 +62,10 @@
                 BorderWidth="10"
                 CornerRadius="15"
                 BorderColor="Black"
-                BackgroundColor="Transparent"
+                BackgroundColor="#58FFFFFF"
                 Clicked="OnSongListClick"
                 Grid.Row="1"
-                Grid.Column="0"
-                IsEnabled="False"/>
-
-            <!-- <Button
-                Padding="50"
-                x:Name="btn_k90"
-                FontSize="80"
-                Text="'90"
-                FontFamily="BriceBlack"
-                BackgroundColor="#FFFF9898"
-                BorderWidth="6"
-                BorderColor="Black"
-                CornerRadius="0"
-                Clicked="OnChoseClick"
-                Grid.Row="0"
-                Grid.Column="1"
-                IsEnabled="False"/> -->
+                Grid.Column="0"/>
 
             <ImageButton
                 x:Name="btn_k90"
@@ -131,20 +99,6 @@
                 Grid.Column="1"
                 IsEnabled="False"/>
 
-            <!-- <Button
-                Padding="50"
-                x:Name="btn_k2000"
-                FontSize="80"
-                Text="2000"
-                FontFamily="DoyleRegular"
-                BackgroundColor="#FFD5DB9C"
-                BorderWidth="6"
-                BorderColor="Black"
-                CornerRadius="0"
-                Clicked="OnChoseClick"
-                Grid.Row="0"
-                Grid.Column="2"/> -->
-
             <ImageButton
                 x:Name="btn_k2000"
                 Source="cover_2000.png"
@@ -169,25 +123,11 @@
                 WidthRequest="350"
                 BorderWidth="10"
                 BorderColor="Black"
-                BackgroundColor="Transparent"
+                BackgroundColor="#58FFFFFF"
                 CornerRadius="15"
                 Clicked="OnSongListClick"
                 Grid.Row="1"
                 Grid.Column="2"/>
-
-            <!-- <Button
-                Padding="50"
-                x:Name="btn_kdisney"
-                FontSize="80"
-                Text="Disney"
-                FontFamily="Disney"
-                BackgroundColor="#FFD2AEE7"
-                BorderWidth="6"
-                BorderColor="Black"
-                CornerRadius="0"
-                Clicked="OnChoseClick"
-                Grid.Row="0"
-                Grid.Column="3"/> -->
 
             <ImageButton
                 x:Name="btn_kdisney"
@@ -214,7 +154,7 @@
                 BorderWidth="10"
                 CornerRadius="15"
                 BorderColor="Black"
-                BackgroundColor="Transparent"
+                BackgroundColor="#58FFFFFF"
                 Clicked="OnSongListClick"
                 Grid.Row="1"
                 Grid.Column="3"/>

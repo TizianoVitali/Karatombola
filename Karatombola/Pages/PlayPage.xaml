@@ -4,7 +4,7 @@
              x:Class="Karatombola.Pages.PlayPage"
              Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="100, 100, 100, 0">
+    <VerticalStackLayout Padding="100, 0, 100, 0">
         <VerticalStackLayout.Background>
             <LinearGradientBrush>
                 <GradientStop Color="#FFF7AD"
@@ -14,21 +14,41 @@
             </LinearGradientBrush>
         </VerticalStackLayout.Background>
 
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
+        <AbsoluteLayout HeightRequest="1403">
+            <Border x:Name="pnl_exit"
+                    IsVisible="false"
+                    Padding="0, 70, 0, 40"
+                    BackgroundColor="#56D7BF99"
+                    AbsoluteLayout.LayoutBounds="0.5, 0, AutoSize, AutoSize"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    StrokeThickness="0"
+                    WidthRequest="2500">
+                <Button Text="Esci"
+                        FontSize="40"
+                        FontFamily="DoyleRegular"
+                        Margin="1100,0"
+                        Padding="25,10"
+                        Clicked="OnBackClick"
+                        BackgroundColor="#233A3737"
+                        CornerRadius="10"/>
+            </Border>
+
+            <ImageButton x:Name="btn_updown"
+                         Source="down.png"
+                         Clicked="OnDownClick"
+                         AbsoluteLayout.LayoutBounds="0.5, 0, AutoSize, AutoSize"
+                         AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
             <Label
+                x:Name="lbl_karatombola"
                 Text="KARATOMBOLA"
                 Style="{StaticResource Headline}"
                 FontFamily="BriceBlack"
                 TextColor="Black"
                 FontSize="45"
-                Grid.Column="0"
-                Opacity="0.2"/>
+                AbsoluteLayout.LayoutBounds="0, 0.075, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                Opacity="0.25"/>
 
             <Label
                 x:Name="lbl_type"
@@ -36,49 +56,46 @@
                 FontFamily="BriceBlack"
                 TextColor="Black"
                 FontSize="45"
-                Grid.Column="1"
-                HorizontalOptions="End"
+                AbsoluteLayout.LayoutBounds="1, 0.075, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
                 Opacity="0.2"/>
-        </Grid>
 
-        <Button
-            x:Name="btn_start"
-            Text="INIZIAMO!"
-            FontSize="150"
-            FontFamily="DoyleRegular"
-            Clicked="OnStartClick"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            BackgroundColor="#60FFFFFF"
-            BorderWidth="10"
-            BorderColor="Black"
-            CornerRadius="20"
-            Margin="0,420"
-            Padding="80,40"/>
+            <Button
+                x:Name="btn_start"
+                Text="INIZIAMO!"
+                FontSize="150"
+                FontFamily="DoyleRegular"
+                Clicked="OnStartClick"
+                BackgroundColor="#60FFFFFF"
+                BorderWidth="10"
+                BorderColor="Black"
+                CornerRadius="20"
+                Padding="80,40"
+                AbsoluteLayout.LayoutBounds="0.5, 0.5, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
-        <Label
-            x:Name="lbl_counter"
-            Text=""
-            IsVisible="False"
-            Style="{StaticResource Headline}"
-            FontFamily="BriceBlack"
-            TextColor="Black"
-            FontSize="190"
-            HorizontalOptions="Center"
-            Margin="0,475"/>
-
-        <AbsoluteLayout Margin="0,122,0,0"
-                        x:Name="grid_play"
-                        IsVisible="False">
+            <Label
+                x:Name="lbl_counter"
+                Text=""
+                IsVisible="False"
+                Style="{StaticResource Headline}"
+                FontFamily="BriceBlack"
+                TextColor="Black"
+                FontSize="190"
+                AbsoluteLayout.LayoutBounds="0.5, 0.5, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
             <Label
                 x:Name="lbl_title"
                 Style="{StaticResource Headline}"
                 FontFamily="BriceBlack"
                 TextColor="Black"
+                HorizontalTextAlignment="Start"
+                VerticalTextAlignment="End"
                 FontSize="140"
-                AbsoluteLayout.LayoutBounds="0, 0"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0, 0.2, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <Label
                 x:Name="lbl_artist"
@@ -86,71 +103,39 @@
                 TextColor="Black"
                 FontSize="50"
                 FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0, 160"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0, 0.3, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
-            <ImageButton
-                Source="img_karaoke.png"
-                Clicked="OnLinkClick"
-                Scale="0.5"
-                AbsoluteLayout.LayoutBounds="1700, 130"
-                AbsoluteLayout.LayoutFlags="None"
-                ZIndex="999"/>
-
-            <ImageButton
-                x:Name="btn_ambo"
-                Source="img_ambo.png"
+            <Button
+                x:Name="btn_win"
                 Clicked="OnWinClick"
-                Scale="0.55"
-                AbsoluteLayout.LayoutBounds="1250, 420"
-                AbsoluteLayout.LayoutFlags="None"/>
-
-            <ImageButton
-                x:Name="btn_terno"
-                Source="img_terno.png"
-                Clicked="OnWinClick"
-                IsVisible="false"
-                Scale="0.55"
-                AbsoluteLayout.LayoutBounds="1170, 420"
-                AbsoluteLayout.LayoutFlags="None"/>
-
-            <ImageButton
-                x:Name="btn_quaterna"
-                Source="img_quaterna.png"
-                Clicked="OnWinClick"
-                IsVisible="false"
-                Scale="0.55"
-                AbsoluteLayout.LayoutBounds="875, 420"
-                AbsoluteLayout.LayoutFlags="None"/>
-
-            <ImageButton
-                x:Name="btn_cinquina"
-                Source="img_cinquina.png"
-                Clicked="OnWinClick"
-                IsVisible="false"
-                Scale="0.55"
-                AbsoluteLayout.LayoutBounds="935, 420"
-                AbsoluteLayout.LayoutFlags="None"/>
-
-            <ImageButton
-                x:Name="btn_tombola"
-                Source="img_tombola.png"
-                Clicked="OnWinClick"
-                IsVisible="false"
-                Scale="0.55"
-                AbsoluteLayout.LayoutBounds="885, 360"
-                AbsoluteLayout.LayoutFlags="None"/>
+                Text="Ambo"
+                FontSize="70"
+                FontFamily="BriceBlack"
+                Background="#29000000"
+                Padding="80,110"
+                BorderWidth="0"
+                BorderColor="Black"
+                CornerRadius="25"
+                MaximumWidthRequest="750"
+                WidthRequest="720"
+                AbsoluteLayout.LayoutBounds="0, 0.9, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <!-- COMANDI AUDIO -->
 
+            <!-- SLIDER -->
             <Label
                 x:Name="lbl_songCurrentPosition"
                 Style="{StaticResource Headline}"
                 FontSize="25"
                 TextColor="Black"
                 FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0, 580"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0.35, 0.74, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <Label
                 x:Name="lbl_songDuration"
@@ -158,25 +143,30 @@
                 FontSize="25"
                 TextColor="Black"
                 FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="460, 580"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0.65, 0.74, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <Slider
                 x:Name="song_slider"
                 ThumbColor="Black"
                 MaximumTrackColor="#6F000000"
                 MinimumTrackColor="Black"
-                AbsoluteLayout.LayoutBounds="0, 630, 520, 20"
-                AbsoluteLayout.LayoutFlags="None"
-                ValueChanged="OnSliderValueChanged"/>
+                AbsoluteLayout.LayoutBounds="0.5, 0.775, 700, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                ValueChanged="OnSliderValueChanged"
+                IsVisible="false"/>
+
+            <!-- FINE SLIDER -->
 
             <ImageButton
                 x:Name="btn_prevList"
                 Source="playlist.png"
                 Clicked="OnOpenModalClicked"
                 Scale="0.25"
-                AbsoluteLayout.LayoutBounds="-200, 520"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0.34, 1.1, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <ImageButton
                 x:Name="btn_play"
@@ -184,50 +174,53 @@
                 Clicked="OnPlayClick"
                 IsVisible="false"
                 Scale="0.25"
-                AbsoluteLayout.LayoutBounds="0, 520"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0.5, 1.1, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
             <ImageButton
                 x:Name="btn_pause"
                 Source="pause.png"
                 Clicked="OnPauseClick"
                 Scale="0.25"
-                AbsoluteLayout.LayoutBounds="0, 520"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0.5, 1.1, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <ImageButton
                 x:Name="btn_next"
                 Source="next.png"
                 Clicked="OnNextClick"
                 Scale="0.25"
-                AbsoluteLayout.LayoutBounds="200, 520"
-                AbsoluteLayout.LayoutFlags="None"/>
+                AbsoluteLayout.LayoutBounds="0.66, 1.1, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
 
             <!-- FINE COMANDI AUDIO -->
 
-            <Label
+            <ImageButton
+                x:Name="btn_karaoke"
+                Source="microfono.png"
+                Clicked="OnLinkClick"
+                Scale="0.55"
+                BorderColor="Black"
+                Background="#29000000"
+                Padding="70"
+                CornerRadius="50"
+                AbsoluteLayout.LayoutBounds="1.11, 1.12, -1, -1"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="false"/>
+
+            <!-- <Label
                 x:Name="lbl_drawCounter"
                 Style="{StaticResource Headline}"
                 TextColor="Black"
                 FontSize="30"
-                AbsoluteLayout.LayoutBounds="2060, 930"
-                AbsoluteLayout.LayoutFlags="None"
-                IsVisible="False"/>
+                AbsoluteLayout.LayoutBounds="1, 1, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                IsVisible="False"/> -->
 
         </AbsoluteLayout>
 
-        <Button
-            x:Name="btn_back"
-            Text="Indietro"
-            FontSize="30"
-            TextColor="#FFD1C7"
-            FontFamily="DoyleRegular"
-            Clicked="OnBackClick"
-            HorizontalOptions="Start"
-            VerticalOptions="End"
-            BackgroundColor="Black"
-            BorderWidth="5"
-            CornerRadius="12"
-            Margin="0,-35,0,0"/>
+
     </VerticalStackLayout>
 </ContentPage>

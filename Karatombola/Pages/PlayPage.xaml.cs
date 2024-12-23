@@ -1,7 +1,9 @@
-namespace Karatombola.Pages;
+using System.Security.Principal;
 using System.Threading.Tasks;
 using Microsoft.Maui.Controls;
 using Plugin.Maui.Audio;
+
+namespace Karatombola.Pages;
 
 public partial class PlayPage : ContentPage
 {
@@ -45,7 +47,6 @@ public partial class PlayPage : ContentPage
         SongUtil.ReadSongList(kFileName);
     }
 
-
     private async void OnStartClick(object sender, EventArgs e)
     {
         btn_start.IsVisible = false;
@@ -63,10 +64,14 @@ public partial class PlayPage : ContentPage
         lbl_counter.Text = "1";
         await Task.Delay(1000);
         lbl_counter.IsVisible = false;
-        grid_play.IsVisible = true;
+
+        lbl_title.IsVisible = lbl_artist.IsVisible = btn_win.IsVisible =
+        lbl_songCurrentPosition.IsVisible = lbl_songDuration.IsVisible =
+        song_slider.IsVisible = btn_prevList.IsVisible = btn_pause.IsVisible =
+        btn_next.IsVisible = btn_karaoke.IsVisible = true;
 
         // 1à estrazione
-        drawSong();
+        DrawSong();
     }
 
     private async void OnOpenModalClicked(object sender, EventArgs e)
@@ -98,11 +103,19 @@ public partial class PlayPage : ContentPage
 
     private async void OnNextClick(object sender, EventArgs e)
     {
-        btn_pause.IsVisible = true;
-        btn_play.IsVisible = false;
-        player.Stop();
-        drawSong();
-        isUpdatingSlider = true;
+        try
+        {
+            btn_pause.IsVisible = true;
+            btn_play.IsVisible = false;
+            player.Stop();
+            player.Dispose();
+            DrawSong();
+            isUpdatingSlider = true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
     }
 
     private async void OnLinkClick(object sender, EventArgs e)
@@ -116,53 +129,50 @@ public partial class PlayPage : ContentPage
     private async void OnWinClick(object sender, EventArgs e)
     {
         string prizeType = "";
-        int nType = 0;
-        var button = (ImageButton)sender;
+        WinType winType = 0;
+        var button = (Button)sender;
 
         player.Volume = 0.3;
 
-        switch (button.StyleId)
+        switch (button.Text)
         {
-            case "btn_ambo": prizeType = "Ambo"; nType = 1; break;
-            case "btn_terno": prizeType = "Terno"; nType = 2; break;
-            case "btn_quaterna": prizeType = "Quaterna"; nType = 3; break;
-            case "btn_cinquina": prizeType = "Cinquina"; nType = 4; break;
-            case "btn_tombola": prizeType = "Tombola"; nType = 5; break;
+            case "Ambo": prizeType = "Ambo"; winType = WinType.Ambo; break;
+            case "Terno": prizeType = "Terno"; winType = WinType.Terno; break;
+            case "Quaterna": prizeType = "Quaterna"; winType = WinType.Quaterna; break;
+            case "Cinquina": prizeType = "Cinquina"; winType = WinType.Cinquina; break;
+            case "Karatombola": prizeType = "Karatombola"; winType = WinType.Karatombola; break;
         }
 
         bool answer = false;
 
-        if (button.StyleId.Equals("btn_tombola"))
+        if (button.Text.Equals("Karatombola"))
             answer = await DisplayAlert($"Qualcuno ha fatto {prizeType}?", "Premendo \"Si\" terminerai la partita!", "Si", "No");
         else
             answer = await DisplayAlert($"Qualcuno ha fatto {prizeType}?", "Se c'è stata una vincita premi Si", "Si", "No");
 
         if (answer)
         {
-            switch (nType)
+            switch (winType)
             {
-                case 1:
-                    btn_ambo.IsVisible = false;
-                    btn_terno.IsVisible = true;
+                case WinType.Ambo:
+                    btn_win.Text = "Terno";
                     player.Volume = 1;
                     break;
-                case 2:
-                    btn_terno.IsVisible = false;
-                    btn_quaterna.IsVisible = true;
+                case WinType.Terno:
+                    btn_win.Text = "Quaterna";
                     player.Volume = 1;
                     break;
-                case 3:
-                    btn_quaterna.IsVisible = false;
-                    btn_cinquina.IsVisible = true;
+                case WinType.Quaterna:
+                    btn_win.Text = "Cinquina";
                     player.Volume = 1;
                     break;
-                case 4:
-                    btn_cinquina.IsVisible = false;
-                    btn_tombola.IsVisible = true;
+                case WinType.Cinquina:
+                    btn_win.Text = "Karatombola";
                     player.Volume = 1;
                     break;
-                case 5:
-                    btn_tombola.IsVisible = false;
+                case WinType.Karatombola:
+                    player.Stop();
+                    player.Dispose();
                     await Navigation.PopAsync();
                     break;
             }
@@ -190,7 +200,25 @@ public partial class PlayPage : ContentPage
         }
     }
 
-    private int drawNumber()
+    private async void OnDownClick(object sender, EventArgs e)
+    {
+        if (pnl_exit.IsVisible)
+        {
+            pnl_exit.IsVisible = false;
+            btn_updown.Source = "down.png";
+            lbl_karatombola.IsVisible = true;
+            lbl_type.IsVisible = true;
+        }
+        else
+        {
+            pnl_exit.IsVisible = true;
+            btn_updown.Source = "up.png";
+            lbl_karatombola.IsVisible = false;
+            lbl_type.IsVisible = false;
+        }
+    }
+
+    private int DrawNumber()
     {
         Random rnd = new Random();
         int rndNumber;
@@ -203,29 +231,51 @@ public partial class PlayPage : ContentPage
         return rndNumber;
     }
 
-    private async void drawSong()
+    private async void DrawSong()
     {
         if (counter <= 90)
         {
-            actualDraw = drawNumber();
+            actualDraw = DrawNumber();
             song = SongUtil.songDictionary[actualDraw];
             lbl_title.Text = song.Title;
-
             lbl_artist.Text = song.Artist.Replace(",", ", ");
-            lbl_drawCounter.Text = "Estrazione n. " + counter++.ToString();
             playedSongList[actualDraw] = song.Title;
+            counter++;
 
-            string songPath = $"Raw/songs/{kFileName.Replace(".csv", "")}/{song.FileName}";
-            var path = await FileSystem.Current.OpenAppPackageFileAsync(songPath);
+            // player
+            try
+            {
+                string songPath = $"Raw/songs/{kFileName.Replace(".csv", "")}/{song.FileName}";
+                var path = await FileSystem.Current.OpenAppPackageFileAsync(songPath);
 
-            player = AudioManager.Current.CreatePlayer(path);
+                player = AudioManager.Current.CreatePlayer(path);
 
-            song_slider.Value = player.CurrentPosition;
-            song_slider.Maximum = Duration;
-            lbl_songDuration.Text = SecondsToStringConverter.Convert(player.Duration).ToString();
+                song_slider.Value = player.CurrentPosition;
+                song_slider.Maximum = Duration;
+                lbl_songDuration.Text = SecondsToStringConverter.Convert(player.Duration).ToString();
 
-            player.Play();
-            await UpdateSliderAsync();
+                player.Play();
+                await UpdateSliderAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            // Title animation
+            double diff = 2200 - GetTextWidth(lbl_title);
+            Animation animation = null;
+
+            if (diff < 0)
+            {
+                await Task.Delay(500);
+                animation = new Animation(v => lbl_title.TranslationX = v, 0, -GetTextWidth(lbl_title) / 2);
+                animation.Commit(this, "TitleAnimation", 16, 10000, Easing.Linear, (v, c) => lbl_title.TranslationX = 0, () => true);
+            }
+            else
+            {
+                this.AbortAnimation("TitleAnimation");
+            }
         }
         else
         {
@@ -265,5 +315,18 @@ public partial class PlayPage : ContentPage
         }
     }
 
+    private double GetTextWidth(Label label)
+    {
+        var size = label.Measure(double.PositiveInfinity, double.PositiveInfinity);
+        return size.Width;
+    }
 
+    enum WinType
+    {
+        Ambo = 1,
+        Terno = 2,
+        Quaterna = 3,
+        Cinquina = 4,
+        Karatombola = 5
+    }
 }

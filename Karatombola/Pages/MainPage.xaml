@@ -4,9 +4,7 @@
              x:Class="Karatombola.Pages.MainPage"
              Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout
-        Padding="30,180"
-        Spacing="25">
+    <VerticalStackLayout Padding="100, 150, 100, 0">
         <VerticalStackLayout.Background>
             <LinearGradientBrush>
                 <GradientStop Color="#FFF7AD"
@@ -16,59 +14,64 @@
             </LinearGradientBrush>
         </VerticalStackLayout.Background>
 
-        <Label
-            Text="KARATOMBOLA"
-            Style="{StaticResource Headline}"
-            FontFamily="BriceBlack"
-            TextColor="Black"
-            FontSize="150"/>
+        <AbsoluteLayout HeightRequest="1403">
+            <Label
+                Text="KARATOMBOLA"
+                Style="{StaticResource Headline}"
+                FontFamily="BriceBlack"
+                TextColor="Black"
+                FontSize="150"
+                AbsoluteLayout.LayoutBounds="0.5, 0, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
-        <FlexLayout Padding="0,40"
+            <!-- <FlexLayout Padding="0,40"
                     Margin="70"
                     AlignItems="Stretch"
-                    HorizontalOptions="Center">
+                    HorizontalOptions="Center"> -->
 
             <Image Source="img_home.png"
                    HeightRequest="670"
-                   HorizontalOptions="Start"/>
+                   HorizontalOptions="Start"
+                   AbsoluteLayout.LayoutBounds="0.3, 0.45, AutoSize, AutoSize"
+                   AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
-            <AbsoluteLayout VerticalOptions="Center">
 
-                <Button
-                    x:Name="btn_start"
-                    FontSize="60"
-                    Text="Inizia"
-                    TextColor="Black"
-                    FontFamily="BriceBlack"
-                    SemanticProperties.Hint="Clicca per iniziare una nuova partita!"
-                    Clicked="OnStartClick"
-                    AbsoluteLayout.LayoutBounds="-130, 30, 500, 120"
-                    AbsoluteLayout.LayoutFlags="None"
-                    BackgroundColor="#FFF7AD"
-                    BorderWidth="6"
-                    BorderColor="Black"
-                    CornerRadius="0"/>
 
-                <Button
-                    Padding="20"
-                    x:Name="btn_rules"
-                    FontSize="60"
-                    Text="Regole"
-                    FontFamily="DoyleRegular"
-                    AbsoluteLayout.LayoutBounds="-220, 200, 500, 120"
-                    AbsoluteLayout.LayoutFlags="None"
-                    SemanticProperties.Hint="Clicca per leggere il regolamento!"
-                    Clicked="OnRulesClick"
-                    BackgroundColor="#FFA9F9"
-                    BorderWidth="6"
-                    BorderColor="Black"
-                    CornerRadius="0"/>
+            <Button
+                x:Name="btn_start"
+                FontSize="90"
+                Text="Inizia!"
+                TextColor="Black"
+                FontFamily="DoyleRegular"
+                SemanticProperties.Hint="Clicca per iniziare una nuova partita!"
+                Clicked="OnStartClick"
+                AbsoluteLayout.LayoutBounds="0.8, 0.4, 580, 200"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="#FFF7AD"
+                BorderWidth="10"
+                CornerRadius="15"
+                BorderColor="Black"/>
 
-            </AbsoluteLayout>
-        </FlexLayout>
+            <Button
+                Padding="20"
+                x:Name="btn_rules"
+                FontSize="60"
+                Text="Regole"
+                FontFamily="DoyleRegular"
+                AbsoluteLayout.LayoutBounds="0.65, 0.6, 500, 130"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                SemanticProperties.Hint="Clicca per leggere il regolamento!"
+                Clicked="OnRulesClick"
+                BackgroundColor="White"
+                BorderWidth="10"
+                CornerRadius="15"
+                BorderColor="Black"/>
 
-        <BoxView VerticalOptions="Fill"
+        </AbsoluteLayout>
+        <!-- </FlexLayout> -->
+
+        <!-- <BoxView VerticalOptions="Fill"
                  HeightRequest="70"
-                 Background="Transparent"/>
+                 Background="Transparent"/> -->
     </VerticalStackLayout>
 </ContentPage>
