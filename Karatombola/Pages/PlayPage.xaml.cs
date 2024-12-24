@@ -1,6 +1,3 @@
-using System.Security.Principal;
-using System.Threading.Tasks;
-using Microsoft.Maui.Controls;
 using Plugin.Maui.Audio;
 
 namespace Karatombola.Pages;
@@ -263,7 +260,10 @@ public partial class PlayPage : ContentPage
             }
 
             // Title animation
-            double diff = 2200 - GetTextWidth(lbl_title);
+            var mainDisplayInfo = DeviceDisplay.MainDisplayInfo;
+            double widthPixels = mainDisplayInfo.Width;
+
+            double diff = (widthPixels - 200) - GetTextWidth(lbl_title);
             Animation animation = null;
 
             if (diff < 0)

@@ -25,6 +25,7 @@ public partial class SongListPage : ContentPage
         lbl_type.Text = kTypeName;
         SongUtil.ReadSongList(kFileName);
         FillTable(SongUtil.songDictionary);
+
     }
 
     private async void OnBackClick(object sender, EventArgs e)
@@ -54,9 +55,9 @@ public partial class SongListPage : ContentPage
 
         for (int i = 1; i <= 90; i++)
         {
-            SongTable.Add(new Label { Text = i.ToString() + " -", FontSize = 35 }, 0, i);
-            SongTable.Add(new Label { Text = songDictionary[i].Title, FontSize = 35 }, 1, i);
-            SongTable.Add(new Label { Text = songDictionary[i].Artist, FontSize = 35 }, 2, i);
+            SongTable.Add(new Label { Text = i.ToString() + " -", FontSize = 40 }, 0, i);
+            SongTable.Add(new Label { Text = songDictionary[i].Title, FontSize = 40 }, 1, i);
+            SongTable.Add(new Label { Text = songDictionary[i].Artist, FontSize = 40 }, 2, i);
 
             // var linkButton = new Button
             // {

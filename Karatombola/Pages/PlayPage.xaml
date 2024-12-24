@@ -45,7 +45,7 @@
                 Style="{StaticResource Headline}"
                 FontFamily="BriceBlack"
                 TextColor="Black"
-                FontSize="45"
+                FontSize="60"
                 AbsoluteLayout.LayoutBounds="0, 0.075, AutoSize, AutoSize"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 Opacity="0.25"/>
@@ -55,7 +55,7 @@
                 Style="{StaticResource Headline}"
                 FontFamily="BriceBlack"
                 TextColor="Black"
-                FontSize="45"
+                FontSize="60"
                 AbsoluteLayout.LayoutBounds="1, 0.075, AutoSize, AutoSize"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 Opacity="0.2"/>
@@ -81,7 +81,7 @@
                 Style="{StaticResource Headline}"
                 FontFamily="BriceBlack"
                 TextColor="Black"
-                FontSize="190"
+                FontSize="200"
                 AbsoluteLayout.LayoutBounds="0.5, 0.5, AutoSize, AutoSize"
                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
 
@@ -92,8 +92,8 @@
                 TextColor="Black"
                 HorizontalTextAlignment="Start"
                 VerticalTextAlignment="End"
-                FontSize="140"
-                AbsoluteLayout.LayoutBounds="0, 0.2, AutoSize, AutoSize"
+                FontSize="150"
+                AbsoluteLayout.LayoutBounds="0, 0.23, AutoSize, AutoSize"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 IsVisible="false"/>
 
@@ -101,9 +101,9 @@
                 x:Name="lbl_artist"
                 Style="{StaticResource Headline}"
                 TextColor="Black"
-                FontSize="50"
+                FontSize="65"
                 FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0, 0.3, AutoSize, AutoSize"
+                AbsoluteLayout.LayoutBounds="0, 0.34, AutoSize, AutoSize"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 IsVisible="false"/>
 

@@ -26,7 +26,7 @@
                 Style="{StaticResource Headline}"
                 FontFamily="BriceBlack"
                 TextColor="Black"
-                FontSize="80"
+                FontSize="90"
                 Grid.Column="0"/>
 
             <Label
@@ -48,25 +48,28 @@
             </Grid.ColumnDefinitions>
 
             <Label
+                x:Name="lbl_id"
                 Text="#"
                 Style="{StaticResource Headline}"
                 TextColor="Black"
-                FontSize="45"
+                FontSize="50"
                 HorizontalOptions="Start"
                 Grid.Column="0"/>
             <Label
+                x:Name="lbl_title"
                 Text="Titolo"
                 Style="{StaticResource Headline}"
                 TextColor="Black"
-                FontSize="45"
+                FontSize="50"
                 HorizontalOptions="Start"
                 Grid.Column="1"/>
 
             <Label
+                x:Name="lbl_artist"
                 Text="Artista"
                 Style="{StaticResource Headline}"
                 TextColor="Black"
-                FontSize="45"
+                FontSize="50"
                 Grid.Column="2"
                 HorizontalOptions="Start"/>
 
