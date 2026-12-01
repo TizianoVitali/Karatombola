@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Karatombola.Controls"
+             x:Class="Karatombola.Pages.PrizeCalculatorPage"
+             Style="{StaticResource KaraPage}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="24">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <Button x:Name="btn_back" Grid.Column="0" Text="Indietro"
+                    Style="{StaticResource PillSecondarySmall}"
+                    VerticalOptions="Center" Clicked="OnBackClick"/>
+            <c:OutlinedLabel Grid.Column="1" Text="Calcola vincite"
+                             FontSize="{DynamicResource FontTitle}"
+                             HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Button Grid.Column="2" Text="Indietro" Style="{StaticResource PillSecondarySmall}"
+                    Opacity="0" IsEnabled="False" InputTransparent="True"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <!-- Due colonne (impostazioni | tabella premi) su schermi larghi, impilate su quelli stretti: vedi OnPageSizeChanged -->
+            <Grid x:Name="content_grid"
+                  MaximumWidthRequest="1500"
+                  HorizontalOptions="Fill"
+                  ColumnSpacing="32"
+                  RowSpacing="24"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto">
+
+                <VerticalStackLayout x:Name="pnl_settings" Grid.Column="0" Spacing="24">
+                    <Border Style="{StaticResource KaraCard}">
+                        <VerticalStackLayout Spacing="16">
+                            <Label Text="Montepremi totale (€)"
+                                   Style="{StaticResource KaraSubtitle}"
+                                   FontSize="{DynamicResource FontBody}"/>
+                            <Border BackgroundColor="White"
+                                    Stroke="Black"
+                                    StrokeThickness="{DynamicResource PillBorder}"
+                                    StrokeShape="RoundRectangle 100"
+                                    Padding="{DynamicResource ButtonPadding}">
+                                <Entry x:Name="ent_budget"
+                                       Placeholder="es. 50,00"
+                                       Keyboard="Numeric"
+                                       FontFamily="DoyleRegular"
+                                       FontSize="{DynamicResource FontLarge}"
+                                       TextColor="Black"
+                                       PlaceholderColor="#80000000"
+                                       BackgroundColor="Transparent"
+                                       MaxLength="12"
+                                       TextChanged="OnBudgetChanged"/>
+                            </Border>
+                            <Label x:Name="lbl_error"
+                                   Text="Inserisci un importo valido, es. 50,00"
+                                   FontFamily="DoyleRegular"
+                                   FontSize="{DynamicResource FontSmall}"
+                                   TextColor="#B00020"
+                                   IsVisible="False"/>
+
+                            <Label Text="Ripartizione"
+                                   Style="{StaticResource KaraSubtitle}"
+                                   FontSize="{DynamicResource FontBody}"
+                                   Margin="0,8,0,0"/>
+                            <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                                <Button x:Name="btn_classic"
+                                        Text="Classica"
+                                        Style="{StaticResource PillPrimarySmall}"
+                                        Margin="0,0,16,8"
+                                        Clicked="OnClassicClick"/>
+                                <Button x:Name="btn_halving"
+                                        Text="A dimezzamento"
+                                        Style="{StaticResource PillSecondarySmall}"
+                                        Margin="0,0,16,8"
+                                        Clicked="OnHalvingClick"/>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource KaraCard}">
+                        <Label Style="{StaticResource KaraText}"
+                               FontSize="{DynamicResource FontSmall}"
+                               Text="Non esiste una regola ufficiale per dividere il montepremi della tombola: l'importante è decidere prima di iniziare e usare le stesse regole per tutti. Due metodi diffusi: la ripartizione a percentuale (più soldi ai premi più difficili) e il metodo a dimezzamento (la tombola vale metà del montepremi e ogni premio vale circa la metà del successivo). Gli importi sono arrotondati per difetto ai 10 centesimi; il resto va alla Karatombola."/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border x:Name="pnl_table" Grid.Column="1"
+                        Style="{StaticResource DarkPanel}"
+                        VerticalOptions="Start">
+                    <!-- Righe premio generate da codice (BuildRows): nome · percentuale · importo -->
+                    <Grid x:Name="grd_prizes"
+                          ColumnDefinitions="*,Auto,Auto"
+                          ColumnSpacing="24"
+                          RowSpacing="14"/>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

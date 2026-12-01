@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Valori iniziali (fattore 1); UiScale li sovrascrive su Window.SizeChanged -->
+    <x:Double x:Key="FontHero">110</x:Double>
+    <x:Double x:Key="FontTitle">70</x:Double>
+    <x:Double x:Key="FontLarge">48</x:Double>
+    <x:Double x:Key="FontBody">30</x:Double>
+    <x:Double x:Key="FontSmall">22</x:Double>
+    <x:Double x:Key="FontGiant">96</x:Double>
+    <x:Double x:Key="FontCountdown">220</x:Double>
+    <x:Double x:Key="OutlineWidth">4</x:Double>
+    <x:Double x:Key="ShadowOffset">6</x:Double>
+    <x:Double x:Key="PillBorder">3</x:Double>
+    <x:Double x:Key="IconSize">90</x:Double>
+    <x:Double x:Key="CoverSize">340</x:Double>
+    <x:Double x:Key="ButtonBorder">6</x:Double>
+    <Thickness x:Key="ButtonPadding">28,14</Thickness>
+    <Thickness x:Key="PagePadding">48,32</Thickness>
+    <Thickness x:Key="CardPadding">32,24</Thickness>
+
+    <Color x:Key="AccentYellow">#FFE14D</Color>
+    <Color x:Key="DarkRowAlt">#14FFFFFF</Color>
+
+    <LinearGradientBrush x:Key="PageGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFE14D" Offset="0.0"/>
+        <GradientStop Color="#FF8FD8" Offset="0.6"/>
+        <GradientStop Color="#C77DFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="KaraPage" TargetType="ContentPage">
+        <Setter Property="Background" Value="{StaticResource PageGradient}"/>
+        <Setter Property="Shell.NavBarIsVisible" Value="False"/>
+        <Setter Property="Padding" Value="{DynamicResource PagePadding}"/>
+    </Style>
+
+    <Style x:Key="KaraTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="BriceBlack"/>
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontHero}"/>
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="KaraSubtitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="BriceBlack"/>
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontTitle}"/>
+    </Style>
+
+    <Style x:Key="KaraText" TargetType="Label">
+        <Setter Property="FontFamily" Value="DoyleRegular"/>
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontBody}"/>
+    </Style>
+
+    <Style x:Key="KaraButtonPrimary" TargetType="Button">
+        <Setter Property="FontFamily" Value="DoyleRegular"/>
+        <Setter Property="BackgroundColor" Value="#FFF7AD"/>
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="BorderColor" Value="Black"/>
+        <Setter Property="BorderWidth" Value="{DynamicResource ButtonBorder}"/>
+        <Setter Property="CornerRadius" Value="15"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontLarge}"/>
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}"/>
+    </Style>
+
+    <Style x:Key="KaraButtonSecondary" TargetType="Button" BasedOn="{StaticResource KaraButtonPrimary}">
+        <Setter Property="BackgroundColor" Value="White"/>
+    </Style>
+
+    <Style x:Key="KaraButtonGhost" TargetType="Button" BasedOn="{StaticResource KaraButtonPrimary}">
+        <Setter Property="BackgroundColor" Value="#58FFFFFF"/>
+    </Style>
+
+    <Style x:Key="KaraButtonBack" TargetType="Button">
+        <Setter Property="FontFamily" Value="DoyleRegular"/>
+        <Setter Property="BackgroundColor" Value="Black"/>
+        <Setter Property="TextColor" Value="#FFD1C7"/>
+        <Setter Property="BorderWidth" Value="0"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontBody}"/>
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}"/>
+    </Style>
+
+    <!-- Card: pannello bianco semitrasparente con bordo nero, contenitore comune a tutte le pagine -->
+    <Style x:Key="KaraCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="#8CFFFFFF"/>
+        <Setter Property="Stroke" Value="Black"/>
+        <Setter Property="StrokeThickness" Value="{DynamicResource ButtonBorder}"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 24"/>
+        <Setter Property="Padding" Value="{DynamicResource CardPadding}"/>
+    </Style>
+
+    <!-- Riga alternata nelle liste -->
+    <Color x:Key="RowAltColor">#33FFFFFF</Color>
+
+    <!-- Testo tenue per intestazioni di colonna / info secondarie -->
+    <Style x:Key="KaraCaption" TargetType="Label">
+        <Setter Property="FontFamily" Value="BriceBlack"/>
+        <Setter Property="TextColor" Value="#99000000"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSmall}"/>
+    </Style>
+
+    <Style x:Key="KaraIconButton" TargetType="ImageButton">
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="Aspect" Value="AspectFit"/>
+        <Setter Property="WidthRequest" Value="{DynamicResource IconSize}"/>
+        <Setter Property="HeightRequest" Value="{DynamicResource IconSize}"/>
+    </Style>
+
+    <!-- Stile "Originale acceso + karaoke": bottoni pillola e pannello nero -->
+    <Style x:Key="PillPrimary" TargetType="Button">
+        <Setter Property="FontFamily" Value="BriceBlack"/>
+        <Setter Property="BackgroundColor" Value="Black"/>
+        <Setter Property="TextColor" Value="#FFE14D"/>
+        <Setter Property="BorderWidth" Value="0"/>
+        <Setter Property="CornerRadius" Value="100"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontLarge}"/>
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}"/>
+    </Style>
+
+    <Style x:Key="PillSecondary" TargetType="Button">
+        <Setter Property="FontFamily" Value="DoyleRegular"/>
+        <Setter Property="BackgroundColor" Value="White"/>
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="BorderColor" Value="Black"/>
+        <Setter Property="BorderWidth" Value="{DynamicResource PillBorder}"/>
+        <Setter Property="CornerRadius" Value="100"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontLarge}"/>
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}"/>
+    </Style>
+
+    <Style x:Key="PillPrimarySmall" TargetType="Button" BasedOn="{StaticResource PillPrimary}">
+        <Setter Property="FontSize" Value="{DynamicResource FontBody}"/>
+    </Style>
+
+    <Style x:Key="PillSecondarySmall" TargetType="Button" BasedOn="{StaticResource PillSecondary}">
+        <Setter Property="FontSize" Value="{DynamicResource FontBody}"/>
+    </Style>
+
+    <Style x:Key="DarkPanel" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="Black"/>
+        <Setter Property="Stroke" Value="Transparent"/>
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 22"/>
+        <Setter Property="Padding" Value="{DynamicResource CardPadding}"/>
+    </Style>
+
+    <Style x:Key="DarkPanelText" TargetType="Label">
+        <Setter Property="FontFamily" Value="DoyleRegular"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontBody}"/>
+    </Style>
+</ResourceDictionary>

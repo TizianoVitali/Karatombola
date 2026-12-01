@@ -1,123 +1,72 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Karatombola.Controls"
              x:Class="Karatombola.Pages.RulesPage"
+             Style="{StaticResource KaraPage}"
              Shell.NavBarIsVisible="False">
-       <VerticalStackLayout Padding="100, 100">
-              <VerticalStackLayout.Background>
-                     <LinearGradientBrush>
-                            <GradientStop Color="#FFF7AD"
-                                          Offset="0.1"/>
-                            <GradientStop Color="#FFA9F9"
-                                          Offset="1.0"/>
-                     </LinearGradientBrush>
-              </VerticalStackLayout.Background>
 
-              <Label
-                     Text="Regolamento"
-                     Style="{StaticResource Headline}"
-                     TextColor="Black"
-                     FontFamily="BriceBlack"
-                     FontAttributes="Bold"
-                     FontSize="150"/>
+    <ContentPage.Resources>
+        <Style x:Key="RuleHeader" TargetType="Label">
+            <Setter Property="FontSize" Value="{DynamicResource FontLarge}"/>
+            <Setter Property="FontFamily" Value="BriceBlack"/>
+            <Setter Property="TextColor" Value="#FFE14D"/>
+            <Setter Property="Margin" Value="0,24,0,0"/>
+        </Style>
+        <Style x:Key="RuleBody" TargetType="Label">
+            <Setter Property="FontFamily" Value="DoyleRegular"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontBody}"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="Margin" Value="32,0,0,0"/>
+        </Style>
+        <Style x:Key="RuleSub" TargetType="Label" BasedOn="{StaticResource RuleBody}">
+            <Setter Property="Margin" Value="64,0,0,0"/>
+        </Style>
+    </ContentPage.Resources>
 
-              <ScrollView HeightRequest="950"
-                          Margin="300, 57, 300, 0">
-                     <StackLayout Padding="20"
-                                  Spacing="10">
+    <Grid RowDefinitions="Auto,*" RowSpacing="24">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <Button x:Name="btn_back" Grid.Column="0" Text="Indietro"
+                    Style="{StaticResource PillSecondarySmall}"
+                    VerticalOptions="Center" Clicked="OnBackClick"/>
+            <c:OutlinedLabel Grid.Column="1" Text="Regolamento"
+                             FontSize="{DynamicResource FontTitle}"
+                             HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Button Grid.Column="2" Text="Indietro" Style="{StaticResource PillSecondarySmall}"
+                    Opacity="0" IsEnabled="False" InputTransparent="True"/>
+        </Grid>
 
-                            <Label Text="1. Scopo del gioco"
-                                   FontSize="40"
-                                   FontAttributes="Bold"/>
-                            <Label Text="Karatombola è una variante divertente della Tombola tradizionale. Al posto dei numeri, vengono estratte canzoni. Il vincitore non solo completa la combinazione richiesta sulla propria cartella, ma deve anche cantare una delle canzoni che lo hanno condotto alla vittoria."
-                                   FontSize="27"
-                                   Margin="45,0"/>
+        <Border Grid.Row="1" Style="{StaticResource DarkPanel}"
+                MaximumWidthRequest="1200" HorizontalOptions="Fill">
+            <ScrollView>
+            <VerticalStackLayout Padding="8" Spacing="10">
 
-                            <Label Text="2. Preparazione del gioco"
-                                   FontSize="40"
-                                   FontAttributes="Bold"
-                                   Margin="0,30,0,0"/>
-                            <Label Text="1. Distribuire una o più cartelle a ciascun giocatore."
-                                   FontSize="27"
-                                   Margin="45,0"/>
-                            <Label Text="2. Preparare il sistema di estrazione delle canzoni."
-                                   FontSize="27"
-                                   Margin="45,0"/>
+                <Label Style="{StaticResource RuleHeader}" Margin="0" Text="1. Scopo del gioco"/>
+                <Label Style="{StaticResource RuleBody}" Text="Karatombola è una variante divertente della Tombola tradizionale. Al posto dei numeri, vengono estratte canzoni. Il vincitore non solo completa la combinazione richiesta sulla propria cartella, ma deve anche cantare una delle canzoni che lo hanno condotto alla vittoria."/>
 
-                            <Label Text="3. Svolgimento del gioco"
-                                   FontSize="40"
-                                   FontAttributes="Bold"
-                                   Margin="0,30,0,0"/>
-                            <Label Text="1. Estrazione delle canzoni: il sistema estrae una canzone che verrà mostrata a schermo mentre risuonerà in sottofondo."
-                                   FontSize="27"
-                                   Margin="45,0"/>
-                            <Label Text="2. Marcatura sulla cartella: I giocatori controllano se il titolo estratto è presente sulla loro cartella e, in caso positivo, lo segnano."
-                                   FontSize="27"
-                                   Margin="45,0"/>
-                            <Label Text="3. Combinazioni vincenti: Le combinazioni vincenti sono le stesse della tombola tradizionale:"
-                                   FontSize="27"
-                                   Margin="45,0"/>
-                            <Label Text="- Ambo: Due canzoni sulla stessa riga."
-                                   FontSize="27"
-                                   Margin="75,0"/>
-                            <Label Text="- Terna: Tre canzoni sulla stessa riga."
-                                   FontSize="27"
-                                   Margin="75,0"/>
-                            <Label Text="- Quaterna: Quattro canzoni sulla stessa riga."
-                                   FontSize="27"
-                                   Margin="75,0"/>
-                            <Label Text="- Cinquina: Cinque canzoni sulla stessa riga."
-                                   FontSize="27"
-                                   Margin="75,0"/>
-                            <Label Text="- Karatombola: Tutte le canzoni presenti sulla cartella."
-                                   FontSize="27"
-                                   Margin="75,0"/>
+                <Label Style="{StaticResource RuleHeader}" Text="2. Preparazione del gioco"/>
+                <Label Style="{StaticResource RuleBody}" Text="1. Distribuire una o più cartelle a ciascun giocatore."/>
+                <Label Style="{StaticResource RuleBody}" Text="2. Preparare il sistema di estrazione delle canzoni."/>
 
-                            <Label Text="4. Regole di vittoria e penalità"
-                                   FontSize="40"
-                                   FontAttributes="Bold"
-                                   Margin="0,30,0,0"/>
-                            <Label Text="1. Dichiarazione della vittoria: Quando un giocatore completa una combinazione vincente, deve dichiararlo immediatamente."
-                                   FontSize="27"
-                                   Margin="45,0"/>
-                            <Label Text="2. Esibizione cnora: Per confermare la vittoria, il giocatore deve scegliere una delle canzoni presenti sulla sua cartella vincente e cantarla al karaoke."
-                                   FontSize="27"
-                                   Margin="45,0"/>
-                            <Label Text="- Se il giocatore si rifiuta di cantare, la vittoria non viene convalidata e il gioco prosegue."
-                                   FontSize="27"
-                                   Margin="75,0"/>
-                            <Label Text="- Se ci sono due o più vincitori in contemporanea si canterà in duetto, trio ecc..."
-                                   FontSize="27"
-                                   Margin="75,0"/>
-                            <Label Text="3. Controllo della cartella: Gli altri giocatori possono verificare la cartella del vincitore per assicurarsi che la combinazione dichiarata sia corretta."
-                                   FontSize="27"
-                                   Margin="45,0"/>
+                <Label Style="{StaticResource RuleHeader}" Text="3. Svolgimento del gioco"/>
+                <Label Style="{StaticResource RuleBody}" Text="1. Estrazione delle canzoni: il sistema estrae una canzone che verrà mostrata a schermo mentre risuonerà in sottofondo."/>
+                <Label Style="{StaticResource RuleBody}" Text="2. Marcatura sulla cartella: I giocatori controllano se il titolo estratto è presente sulla loro cartella e, in caso positivo, lo segnano."/>
+                <Label Style="{StaticResource RuleBody}" Text="3. Combinazioni vincenti: Le combinazioni vincenti sono le stesse della tombola tradizionale:"/>
+                <Label Style="{StaticResource RuleSub}" Text="- Ambo: Due canzoni sulla stessa riga."/>
+                <Label Style="{StaticResource RuleSub}" Text="- Terna: Tre canzoni sulla stessa riga."/>
+                <Label Style="{StaticResource RuleSub}" Text="- Quaterna: Quattro canzoni sulla stessa riga."/>
+                <Label Style="{StaticResource RuleSub}" Text="- Cinquina: Cinque canzoni sulla stessa riga."/>
+                <Label Style="{StaticResource RuleSub}" Text="- Karatombola: Tutte le canzoni presenti sulla cartella."/>
 
-                     </StackLayout>
-              </ScrollView>
+                <Label Style="{StaticResource RuleHeader}" Text="4. Regole di vittoria e penalità"/>
+                <Label Style="{StaticResource RuleBody}" Text="1. Dichiarazione della vittoria: Quando un giocatore completa una combinazione vincente, deve dichiararlo immediatamente."/>
+                <Label Style="{StaticResource RuleBody}" Text="2. Esibizione cnora: Per confermare la vittoria, il giocatore deve scegliere una delle canzoni presenti sulla sua cartella vincente e cantarla al karaoke."/>
+                <Label Style="{StaticResource RuleSub}" Text="- Se il giocatore si rifiuta di cantare, la vittoria non viene convalidata e il gioco prosegue."/>
+                <Label Style="{StaticResource RuleSub}" Text="- Se ci sono due o più vincitori in contemporanea si canterà in duetto, trio ecc..."/>
+                <Label Style="{StaticResource RuleBody}" Text="3. Controllo della cartella: Gli altri giocatori possono verificare la cartella del vincitore per assicurarsi che la combinazione dichiarata sia corretta."/>
 
-              <Button
-                     x:Name="btn_back"
-                     Text="Indietro"
-                     FontSize="30"
-                     TextColor="#FFD1C7"
-                     FontFamily="DoyleRegular"
-                     Clicked="OnBackClick"
-                     HorizontalOptions="Start"
-                     VerticalOptions="End"
-                     BackgroundColor="Black"
-                     BorderWidth="5"
-                     BorderColor="Black"
-                     CornerRadius="12"/>
-
-
-
-              <Label
-                     Text="v1.0"
-                     Style="{StaticResource Headline}"
-                     TextColor="Black"
-                     FontSize="18"
-                     HorizontalOptions="End"
-                     VerticalOptions="End"/>
-       </VerticalStackLayout>
+            </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
 </ContentPage>

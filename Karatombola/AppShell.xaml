@@ -7,16 +7,4 @@
     <ShellContent
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage"/>
-    <ShellContent
-        ContentTemplate="{DataTemplate local:RulesPage}"
-        Route="RulesPage"/>
-    <ShellContent
-        ContentTemplate="{DataTemplate local:StartPage}"
-        Route="StartPage"/>
-    <ShellContent
-        ContentTemplate="{DataTemplate local:SongListPage}"
-        Route="SongListPage"/>
-    <ShellContent
-        ContentTemplate="{DataTemplate local:PlayPage}"
-        Route="PlayPage"/>
 </Shell>

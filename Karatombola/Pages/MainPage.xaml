@@ -1,77 +1,80 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Karatombola.Controls"
              x:Class="Karatombola.Pages.MainPage"
+             Style="{StaticResource KaraPage}"
              Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="100, 150, 100, 0">
-        <VerticalStackLayout.Background>
-            <LinearGradientBrush>
-                <GradientStop Color="#FFF7AD"
-                              Offset="0.1"/>
-                <GradientStop Color="#FFA9F9"
-                              Offset="1.0"/>
-            </LinearGradientBrush>
-        </VerticalStackLayout.Background>
+    <Grid RowDefinitions="Auto,*" RowSpacing="16">
+        <VerticalStackLayout Grid.Row="0" Spacing="4" HorizontalOptions="Center">
+            <c:OutlinedLabel x:Name="lbl_title"
+                             Text="KARATOMBOLA"
+                             FontSize="{DynamicResource FontGiant}"
+                             HorizontalOptions="Center"/>
+            <Label x:Name="lbl_subtitle"
+                   Text="la tombola musicale"
+                   FontFamily="BriceBlack"
+                   TextColor="Black"
+                   FontSize="{DynamicResource FontBody}"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
 
-        <AbsoluteLayout HeightRequest="1403">
-            <Label
-                Text="KARATOMBOLA"
-                Style="{StaticResource Headline}"
-                FontFamily="BriceBlack"
-                TextColor="Black"
-                FontSize="150"
-                AbsoluteLayout.LayoutBounds="0.5, 0, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        <Grid x:Name="content_grid"
+              Grid.Row="1"
+              MaximumWidthRequest="1600"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ColumnSpacing="48"
+              RowSpacing="32"
+              ColumnDefinitions="*,*"
+              RowDefinitions="*">
 
-            <!-- <FlexLayout Padding="0,40"
-                    Margin="70"
-                    AlignItems="Stretch"
-                    HorizontalOptions="Center"> -->
+            <Grid x:Name="img_home"
+                  Grid.Row="0"
+                  Grid.Column="0"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center"
+                  Rotation="-10"
+                  Padding="10">
+                <Ellipse x:Name="img_shadow" Fill="Black" WidthRequest="480" HeightRequest="400" Margin="10,10,0,0"/>
+                <Border x:Name="img_ring" WidthRequest="480" HeightRequest="400"
+                        StrokeShape="Ellipse" Stroke="Black" StrokeThickness="8"
+                        Padding="0" BackgroundColor="Black" Margin="0,0,10,10">
+                    <Image Source="img_home.png" Aspect="AspectFill"/>
+                </Border>
+            </Grid>
 
-            <Image Source="img_home.png"
-                   HeightRequest="670"
-                   HorizontalOptions="Start"
-                   AbsoluteLayout.LayoutBounds="0.3, 0.45, AutoSize, AutoSize"
-                   AbsoluteLayout.LayoutFlags="PositionProportional"/>
-
-
-
-            <Button
-                x:Name="btn_start"
-                FontSize="90"
-                Text="Inizia!"
-                TextColor="Black"
-                FontFamily="DoyleRegular"
-                SemanticProperties.Hint="Clicca per iniziare una nuova partita!"
-                Clicked="OnStartClick"
-                AbsoluteLayout.LayoutBounds="0.8, 0.4, 580, 200"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                BackgroundColor="#FFF7AD"
-                BorderWidth="10"
-                CornerRadius="15"
-                BorderColor="Black"/>
-
-            <Button
-                Padding="20"
-                x:Name="btn_rules"
-                FontSize="60"
-                Text="Regole"
-                FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0.65, 0.6, 500, 130"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                SemanticProperties.Hint="Clicca per leggere il regolamento!"
-                Clicked="OnRulesClick"
-                BackgroundColor="White"
-                BorderWidth="10"
-                CornerRadius="15"
-                BorderColor="Black"/>
-
-        </AbsoluteLayout>
-        <!-- </FlexLayout> -->
-
-        <!-- <BoxView VerticalOptions="Fill"
-                 HeightRequest="70"
-                 Background="Transparent"/> -->
-    </VerticalStackLayout>
+            <VerticalStackLayout x:Name="buttons_stack"
+                                 Grid.Row="0"
+                                 Grid.Column="1"
+                                 Spacing="24"
+                                 WidthRequest="460"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center">
+                <Button x:Name="btn_start"
+                        Style="{StaticResource PillPrimary}"
+                        FontSize="{DynamicResource FontTitle}"
+                        Text="Inizia!"
+                        HorizontalOptions="Fill"
+                        SemanticProperties.Hint="Clicca per iniziare una nuova partita!"
+                        Clicked="OnStartClick"/>
+                <Button x:Name="btn_rules"
+                        Style="{StaticResource PillSecondary}"
+                        FontSize="{DynamicResource FontLarge}"
+                        Text="Regole"
+                        HorizontalOptions="Fill"
+                        SemanticProperties.Hint="Clicca per leggere il regolamento!"
+                        Clicked="OnRulesClick"/>
+                <Button x:Name="btn_prizes"
+                        Style="{StaticResource PillSecondary}"
+                        FontSize="{DynamicResource FontLarge}"
+                        Text="Calcola vincite"
+                        HorizontalOptions="Fill"
+                        SemanticProperties.Hint="Clicca per dividere il montepremi tra i premi!"
+                        Clicked="OnPrizesClick"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>

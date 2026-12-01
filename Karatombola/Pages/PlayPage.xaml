@@ -1,226 +1,335 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Karatombola.Controls"
+             xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
              x:Class="Karatombola.Pages.PlayPage"
+             Style="{StaticResource KaraPage}"
              Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="100, 0, 100, 0">
-        <VerticalStackLayout.Background>
-            <LinearGradientBrush>
-                <GradientStop Color="#FFF7AD"
-                              Offset="0.1"/>
-                <GradientStop Color="#FFA9F9"
-                              Offset="1.0"/>
-            </LinearGradientBrush>
-        </VerticalStackLayout.Background>
+    <Grid>
+        <Grid x:Name="grd_main"
+              RowDefinitions="Auto,*,Auto,Auto"
+              RowSpacing="12">
 
-        <AbsoluteLayout HeightRequest="1403">
-            <Border x:Name="pnl_exit"
-                    IsVisible="false"
-                    Padding="0, 70, 0, 40"
-                    BackgroundColor="#56D7BF99"
-                    AbsoluteLayout.LayoutBounds="0.5, 0, AutoSize, AutoSize"
-                    AbsoluteLayout.LayoutFlags="PositionProportional"
-                    StrokeThickness="0"
-                    WidthRequest="2500">
-                <Button Text="Esci"
-                        FontSize="40"
-                        FontFamily="DoyleRegular"
-                        Margin="1100,0"
-                        Padding="25,10"
-                        Clicked="OnBackClick"
-                        BackgroundColor="#233A3737"
-                        CornerRadius="10"/>
-            </Border>
+            <!-- BARRA SUPERIORE: Esci · KARATOMBOLA · categoria · contatore -->
+            <Grid x:Name="grd_top"
+                  Grid.Row="0"
+                  ColumnDefinitions="*,Auto,*"
+                  ColumnSpacing="16">
+                <Button x:Name="btn_exit"
+                        Grid.Column="0"
+                        Text="Esci"
+                        Style="{StaticResource PillSecondarySmall}"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Clicked="OnBackClick"/>
 
-            <ImageButton x:Name="btn_updown"
-                         Source="down.png"
-                         Clicked="OnDownClick"
-                         AbsoluteLayout.LayoutBounds="0.5, 0, AutoSize, AutoSize"
-                         AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                <HorizontalStackLayout Grid.Column="1"
+                                       Spacing="12"
+                                       Opacity="0.5"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+                    <Label x:Name="lbl_karatombola"
+                           Text="KARATOMBOLA &#183;"
+                           FontFamily="BriceBlack"
+                           FontSize="{DynamicResource FontBody}"
+                           TextColor="Black"
+                           VerticalOptions="Center"/>
+                    <Label x:Name="lbl_type"
+                           FontFamily="BriceBlack"
+                           FontSize="{DynamicResource FontBody}"
+                           TextColor="Black"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
 
-            <Label
-                x:Name="lbl_karatombola"
-                Text="KARATOMBOLA"
-                Style="{StaticResource Headline}"
-                FontFamily="BriceBlack"
-                TextColor="Black"
-                FontSize="60"
-                AbsoluteLayout.LayoutBounds="0, 0.075, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                Opacity="0.25"/>
+                <Border x:Name="bdg_counter"
+                        Grid.Column="2"
+                        BackgroundColor="Black"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 100"
+                        Padding="22,8"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        InputTransparent="True"
+                        IsVisible="False">
+                    <Label x:Name="lbl_drawCounter"
+                           FontFamily="BriceBlack"
+                           FontSize="{DynamicResource FontBody}"
+                           TextColor="{StaticResource AccentYellow}"
+                           VerticalOptions="Center"/>
+                </Border>
+            </Grid>
 
-            <Label
-                x:Name="lbl_type"
-                Style="{StaticResource Headline}"
-                FontFamily="BriceBlack"
-                TextColor="Black"
-                FontSize="60"
-                AbsoluteLayout.LayoutBounds="1, 0.075, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                Opacity="0.2"/>
+            <!-- PALCO: colonna testo (titolo, artista, equalizzatore) + foto artista (versione B) -->
+            <Grid x:Name="grd_stage"
+                  Grid.Row="1"
+                  ColumnDefinitions="*,0"
+                  ColumnSpacing="24"
+                  VerticalOptions="Center"
+                  IsVisible="False">
 
-            <Button
-                x:Name="btn_start"
-                Text="INIZIAMO!"
-                FontSize="150"
-                FontFamily="DoyleRegular"
-                Clicked="OnStartClick"
-                BackgroundColor="#60FFFFFF"
-                BorderWidth="10"
-                BorderColor="Black"
-                CornerRadius="20"
-                Padding="80,40"
-                AbsoluteLayout.LayoutBounds="0.5, 0.5, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                <Grid x:Name="grd_text"
+                      Grid.Column="0"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnDefinitions="Auto,*,Auto"
+                      RowSpacing="8"
+                      ColumnSpacing="24"
+                      VerticalOptions="Center">
+                    <c:Equalizer x:Name="eq_top"
+                                 Grid.Row="0" Grid.ColumnSpan="3"
+                                 HorizontalOptions="Start"
+                                 IsVisible="False"/>
+                    <c:Equalizer x:Name="eq_left"
+                                 Grid.Row="1" Grid.Column="0"
+                                 VerticalOptions="Center"/>
 
-            <Label
-                x:Name="lbl_counter"
-                Text=""
-                IsVisible="False"
-                Style="{StaticResource Headline}"
-                FontFamily="BriceBlack"
-                TextColor="Black"
-                FontSize="200"
-                AbsoluteLayout.LayoutBounds="0.5, 0.5, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                    <Grid x:Name="pnl_titleArea"
+                          Grid.Row="1" Grid.Column="1"
+                          IsClippedToBounds="True"
+                          HorizontalOptions="Fill">
+                        <ScrollView Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Never"
+                                    VerticalScrollBarVisibility="Never"
+                                    InputTransparent="True">
+                            <c:OutlinedLabel x:Name="lbl_title"
+                                             HorizontalOptions="Start"
+                                             StrokeWidth="{DynamicResource OutlineWidth}"
+                                             ShadowOffset="{DynamicResource ShadowOffset}"/>
+                        </ScrollView>
+                        <!-- Dissolvenza ai bordi del titolo che scorre: sfumatura dal colore dello sfondo
+                             (calcolato in codice nel punto giusto del gradiente) al trasparente. -->
+                        <BoxView x:Name="fade_left"
+                                 HorizontalOptions="Start"
+                                 InputTransparent="True"
+                                 IsVisible="False"/>
+                        <BoxView x:Name="fade_right"
+                                 HorizontalOptions="End"
+                                 InputTransparent="True"
+                                 IsVisible="False"/>
+                    </Grid>
 
-            <Label
-                x:Name="lbl_title"
-                Style="{StaticResource Headline}"
-                FontFamily="BriceBlack"
-                TextColor="Black"
-                HorizontalTextAlignment="Start"
-                VerticalTextAlignment="End"
-                FontSize="150"
-                AbsoluteLayout.LayoutBounds="0, 0.23, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
+                    <c:Equalizer x:Name="eq_right"
+                                 Grid.Row="1" Grid.Column="2"
+                                 VerticalOptions="Center"/>
 
-            <Label
-                x:Name="lbl_artist"
-                Style="{StaticResource Headline}"
-                TextColor="Black"
-                FontSize="65"
-                FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0, 0.34, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
+                    <Label x:Name="lbl_artist"
+                           Grid.Row="2" Grid.ColumnSpan="3"
+                           FontFamily="DoyleRegular"
+                           TextColor="Black"
+                           HorizontalOptions="Fill"
+                           HorizontalTextAlignment="Center"/>
+                </Grid>
 
-            <Button
-                x:Name="btn_win"
-                Clicked="OnWinClick"
-                Text="Ambo"
-                FontSize="70"
-                FontFamily="BriceBlack"
-                Background="#29000000"
-                Padding="80,110"
-                BorderWidth="0"
-                BorderColor="Black"
-                CornerRadius="25"
-                MaximumWidthRequest="750"
-                WidthRequest="720"
-                AbsoluteLayout.LayoutBounds="0, 0.9, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
+                <!-- Foto: ellisse ruotata di -12 gradi con anello nero -->
+                <!-- Foto in un'ellisse inclinata di -12 gradi. Niente Rotation sulle view (su Windows
+                     taglia la foto con bordi dritti, specie cambiando monitor/DPI): l'ellisse inclinata
+                     e' un poligono calcolato in codice, usato come Clip della foto e come anello. -->
+                <Grid x:Name="grd_photo"
+                      Grid.Column="1"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center"
+                      IsVisible="False">
+                    <Image x:Name="img_artist"
+                           Aspect="AspectFill"/>
+                    <shapes:Path x:Name="ring_photo"
+                                 Stroke="Black"
+                                 StrokeThickness="5"
+                                 InputTransparent="True"/>
+                </Grid>
+            </Grid>
 
-            <!-- COMANDI AUDIO -->
+            <!-- RIGA IN BASSO: premio + annulla · mini-player · microfono -->
+            <!-- PREMI VINTI: riga compatta sopra la barra in basso, una pillola per premio (premio + estrazione N/90) -->
+            <HorizontalStackLayout x:Name="pnl_prizes"
+                                   Grid.Row="2"
+                                   Spacing="12"
+                                   HorizontalOptions="Start"
+                                   VerticalOptions="Center"
+                                   IsVisible="False">
+                <Label Text="Premi vinti:"
+                       Style="{StaticResource KaraCaption}"
+                       VerticalOptions="Center"/>
+                <HorizontalStackLayout x:Name="lst_prizes"
+                                       Spacing="8"
+                                       VerticalOptions="Center"/>
+                <Label x:Name="lbl_prizesEmpty"
+                       Text="nessuno, per ora"
+                       FontFamily="DoyleRegular"
+                       FontSize="{DynamicResource FontSmall}"
+                       TextColor="#99000000"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
 
-            <!-- SLIDER -->
-            <Label
-                x:Name="lbl_songCurrentPosition"
-                Style="{StaticResource Headline}"
-                FontSize="25"
-                TextColor="Black"
-                FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0.35, 0.74, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
+            <Grid x:Name="grd_bottom"
+                  Grid.Row="3"
+                  ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="16"
+                  IsVisible="False">
+                <HorizontalStackLayout Grid.Column="0"
+                                       Spacing="16"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Center">
+                    <Button x:Name="btn_win"
+                            Clicked="OnWinClick"
+                            Text="Ambo"
+                            Style="{StaticResource PillPrimary}"
+                            FontFamily="BriceBlack"
+                            VerticalOptions="Center"/>
+                    <Button x:Name="btn_undo"
+                            Clicked="OnUndoWinClick"
+                            Text="Annulla"
+                            Style="{StaticResource PillSecondarySmall}"
+                            VerticalOptions="Center"
+                            IsVisible="False"/>
+                </HorizontalStackLayout>
 
-            <Label
-                x:Name="lbl_songDuration"
-                Style="{StaticResource Headline}"
-                FontSize="25"
-                TextColor="Black"
-                FontFamily="DoyleRegular"
-                AbsoluteLayout.LayoutBounds="0.65, 0.74, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
+                <!-- Spazio libero tra premio e microfono: il player e' dimensionato e centrato sulla riga da codice (LayoutPlayer). -->
+                <Grid x:Name="pnl_playerHost"
+                      Grid.Column="1"
+                      VerticalOptions="Center">
+                <Border x:Name="pnl_player"
+                        BackgroundColor="Black"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 100"
+                        Padding="22,8"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center">
+                    <Grid ColumnDefinitions="Auto,Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                            <ImageButton x:Name="btn_prevList"
+                                         Source="playlist_white.png"
+                                         Aspect="AspectFit"
+                                         BackgroundColor="Transparent"
+                                         Padding="4"
+                                         Clicked="OnOpenModalClicked"/>
+                            <Grid>
+                                <ImageButton x:Name="btn_play"
+                                             Source="play_white.png"
+                                             Aspect="AspectFit"
+                                             BackgroundColor="Transparent"
+                                             Padding="4"
+                                             Clicked="OnPlayClick"/>
+                                <ImageButton x:Name="btn_pause"
+                                             Source="pause_white.png"
+                                             Aspect="AspectFit"
+                                             BackgroundColor="Transparent"
+                                             Padding="4"
+                                             Clicked="OnPauseClick"
+                                             IsVisible="False"/>
+                            </Grid>
+                            <ImageButton x:Name="btn_next"
+                                         Source="next_white.png"
+                                         Aspect="AspectFit"
+                                         BackgroundColor="Transparent"
+                                         Padding="4"
+                                         Clicked="OnNextClick"/>
+                        </HorizontalStackLayout>
+                        <Label x:Name="lbl_songCurrentPosition"
+                               Grid.Column="1"
+                               Text="0:00"
+                               Style="{StaticResource DarkPanelText}"
+                               FontSize="{DynamicResource FontSmall}"
+                               VerticalOptions="Center"/>
+                        <Slider x:Name="song_slider"
+                                Grid.Column="2"
+                                ThumbColor="{StaticResource AccentYellow}"
+                                MinimumTrackColor="{StaticResource AccentYellow}"
+                                MaximumTrackColor="#FFFFFF44"
+                                ValueChanged="OnSliderValueChanged"
+                                VerticalOptions="Center"/>
+                        <Label x:Name="lbl_songDuration"
+                               Grid.Column="3"
+                               Text="0:00"
+                               Style="{StaticResource DarkPanelText}"
+                               FontSize="{DynamicResource FontSmall}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+                </Grid>
 
-            <Slider
-                x:Name="song_slider"
-                ThumbColor="Black"
-                MaximumTrackColor="#6F000000"
-                MinimumTrackColor="Black"
-                AbsoluteLayout.LayoutBounds="0.5, 0.775, 700, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                ValueChanged="OnSliderValueChanged"
-                IsVisible="false"/>
+                <ImageButton x:Name="btn_karaoke"
+                             Grid.Column="2"
+                             Source="microfono.png"
+                             Clicked="OnLinkClick"
+                             Aspect="AspectFit"
+                             WidthRequest="{DynamicResource IconSize}"
+                             HeightRequest="{DynamicResource IconSize}"
+                             BorderColor="Black"
+                             BorderWidth="3"
+                             BackgroundColor="White"
+                             Padding="18"
+                             CornerRadius="50"
+                             HorizontalOptions="End"
+                             VerticalOptions="Center"/>
+            </Grid>
 
-            <!-- FINE SLIDER -->
+            <!-- OVERLAY: INIZIAMO! e countdown, centrati su tutta l'area -->
+            <Button x:Name="btn_start"
+                    Grid.Row="0" Grid.RowSpan="4"
+                    Text="INIZIAMO!"
+                    Style="{StaticResource PillPrimary}"
+                    Padding="64,28"
+                    Clicked="OnStartClick"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
 
-            <ImageButton
-                x:Name="btn_prevList"
-                Source="playlist.png"
-                Clicked="OnOpenModalClicked"
-                Scale="0.25"
-                AbsoluteLayout.LayoutBounds="0.34, 1.1, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
+            <c:OutlinedLabel x:Name="lbl_counter"
+                             Grid.Row="0" Grid.RowSpan="4"
+                             Text=""
+                             IsVisible="False"
+                             FontSize="{DynamicResource FontCountdown}"
+                             StrokeWidth="{DynamicResource OutlineWidth}"
+                             ShadowOffset="{DynamicResource ShadowOffset}"
+                             HorizontalTextAlignment="Center"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"/>
+        </Grid>
 
-            <ImageButton
-                x:Name="btn_play"
-                Source="play.png"
-                Clicked="OnPlayClick"
-                IsVisible="false"
-                Scale="0.25"
-                AbsoluteLayout.LayoutBounds="0.5, 1.1, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"/>
-
-            <ImageButton
-                x:Name="btn_pause"
-                Source="pause.png"
-                Clicked="OnPauseClick"
-                Scale="0.25"
-                AbsoluteLayout.LayoutBounds="0.5, 1.1, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
-
-            <ImageButton
-                x:Name="btn_next"
-                Source="next.png"
-                Clicked="OnNextClick"
-                Scale="0.25"
-                AbsoluteLayout.LayoutBounds="0.66, 1.1, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
-
-            <!-- FINE COMANDI AUDIO -->
-
-            <ImageButton
-                x:Name="btn_karaoke"
-                Source="microfono.png"
-                Clicked="OnLinkClick"
-                Scale="0.55"
-                BorderColor="Black"
-                Background="#29000000"
-                Padding="70"
-                CornerRadius="50"
-                AbsoluteLayout.LayoutBounds="1.11, 1.12, -1, -1"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="false"/>
-
-            <!-- <Label
-                x:Name="lbl_drawCounter"
-                Style="{StaticResource Headline}"
-                TextColor="Black"
-                FontSize="30"
-                AbsoluteLayout.LayoutBounds="1, 1, AutoSize, AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                IsVisible="False"/> -->
-
-        </AbsoluteLayout>
-
-
-    </VerticalStackLayout>
+        <!-- OVERLAY DI CONFERMA (vincita / uscita) -->
+        <Grid x:Name="ovl_confirm"
+              BackgroundColor="#B3000000"
+              IsVisible="False">
+            <VerticalStackLayout Spacing="24"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+                <c:OutlinedLabel x:Name="ovl_title"
+                                 FontSize="{DynamicResource FontTitle}"
+                                 StrokeWidth="{DynamicResource OutlineWidth}"
+                                 ShadowOffset="{DynamicResource ShadowOffset}"
+                                 HorizontalTextAlignment="Center"
+                                 HorizontalOptions="Center"/>
+                <Border x:Name="ovl_pill"
+                        BackgroundColor="Black"
+                        Stroke="White"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 100"
+                        Padding="48,14"
+                        HorizontalOptions="Center">
+                    <Label x:Name="ovl_pillText"
+                           FontFamily="BriceBlack"
+                           FontSize="{DynamicResource FontGiant}"
+                           TextColor="{StaticResource AccentYellow}"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+                <Label x:Name="ovl_sub"
+                       FontFamily="DoyleRegular"
+                       FontSize="{DynamicResource FontBody}"
+                       TextColor="White"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Center"/>
+                <HorizontalStackLayout Spacing="32" HorizontalOptions="Center">
+                    <Button x:Name="ovl_yes"
+                            Style="{StaticResource PillPrimary}"
+                            BackgroundColor="{StaticResource AccentYellow}"
+                            TextColor="Black"
+                            Clicked="OnConfirmYes"/>
+                    <Button x:Name="ovl_no"
+                            Style="{StaticResource PillSecondary}"
+                            Clicked="OnConfirmNo"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>

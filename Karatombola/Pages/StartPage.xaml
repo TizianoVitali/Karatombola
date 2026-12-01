@@ -1,177 +1,114 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Karatombola.Controls"
              x:Class="Karatombola.Pages.StartPage"
+             Style="{StaticResource KaraPage}"
              Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="100,150">
-        <VerticalStackLayout.Background>
-            <LinearGradientBrush>
-                <GradientStop Color="#FFF7AD"
-                              Offset="0.1"/>
-                <GradientStop Color="#FFA9F9"
-                              Offset="1.0"/>
-            </LinearGradientBrush>
-        </VerticalStackLayout.Background>
-
-        <Label
-            Text="KARATOMBOLA"
-            Style="{StaticResource Headline}"
-            FontFamily="BriceBlack"
-            TextColor="Black"
-            FontSize="120"
-            Margin="0,0,0,100"/>
-
-        <Grid RowSpacing="-30"
-              ColumnSpacing="-120"
-              WidthRequest="2000"
-              HorizontalOptions="Center">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-
-            <ImageButton
-                x:Name="btn_k80"
-                HeightRequest="500"
-                WidthRequest="500"
-                Aspect="AspectFit"
-                Source="cover_80.png"
-                Scale="0.7"
-                BorderWidth="13"
-                CornerRadius="40"
-                BorderColor="Black"
-                Grid.Row="0"
-                Grid.Column="0"
-                Clicked="OnChoseClick">
-            </ImageButton>
-
-            <Button
-                Padding="20"
-                x:Name="btn_listk80"
-                FontSize="35"
-                Text="Lista brani"
-                FontFamily="DoyleRegular"
-                WidthRequest="350"
-                BorderWidth="10"
-                CornerRadius="15"
-                BorderColor="Black"
-                BackgroundColor="#58FFFFFF"
-                Clicked="OnSongListClick"
-                Grid.Row="1"
-                Grid.Column="0"/>
-
-            <ImageButton
-                x:Name="btn_k90"
-                Source="cover_90.png"
-                HeightRequest="500"
-                WidthRequest="500"
-                Aspect="AspectFit"
-                Scale="0.7"
-                BorderWidth="13"
-                CornerRadius="40"
-                BorderColor="Black"
-                Grid.Row="0"
-                Grid.Column="1"
-                Clicked="OnChoseClick"
-                IsEnabled="false">
-            </ImageButton>
-
-            <Button
-                Padding="20"
-                x:Name="btn_listk90"
-                FontSize="35"
-                Text="Lista brani"
-                FontFamily="DoyleRegular"
-                WidthRequest="350"
-                BorderWidth="10"
-                CornerRadius="15"
-                BorderColor="Black"
-                BackgroundColor="Transparent"
-                Clicked="OnSongListClick"
-                Grid.Row="1"
-                Grid.Column="1"
-                IsEnabled="False"/>
-
-            <ImageButton
-                x:Name="btn_k2000"
-                Source="cover_2000.png"
-                HeightRequest="500"
-                WidthRequest="500"
-                Aspect="AspectFit"
-                Scale="0.7"
-                BorderWidth="13"
-                CornerRadius="40"
-                BorderColor="Black"
-                Grid.Row="0"
-                Grid.Column="2"
-                Clicked="OnChoseClick">
-            </ImageButton>
-
-            <Button
-                Padding="20"
-                x:Name="btn_listk2000"
-                FontSize="35"
-                Text="Lista brani"
-                FontFamily="DoyleRegular"
-                WidthRequest="350"
-                BorderWidth="10"
-                BorderColor="Black"
-                BackgroundColor="#58FFFFFF"
-                CornerRadius="15"
-                Clicked="OnSongListClick"
-                Grid.Row="1"
-                Grid.Column="2"/>
-
-            <ImageButton
-                x:Name="btn_kdisney"
-                Source="cover_disney.png"
-                HeightRequest="500"
-                WidthRequest="500"
-                Aspect="AspectFit"
-                Scale="0.7"
-                BorderWidth="13"
-                CornerRadius="40"
-                BorderColor="Black"
-                Grid.Row="0"
-                Grid.Column="3"
-                Clicked="OnChoseClick">
-            </ImageButton>
-
-            <Button
-                Padding="20"
-                x:Name="btn_listkdisney"
-                FontSize="35"
-                Text="Lista brani"
-                FontFamily="Disney"
-                WidthRequest="350"
-                BorderWidth="10"
-                CornerRadius="15"
-                BorderColor="Black"
-                BackgroundColor="#58FFFFFF"
-                Clicked="OnSongListClick"
-                Grid.Row="1"
-                Grid.Column="3"/>
+    <Grid RowDefinitions="Auto,*" RowSpacing="24">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <Button x:Name="btn_back" Grid.Column="0" Text="Indietro"
+                    Style="{StaticResource PillSecondarySmall}"
+                    VerticalOptions="Center" Clicked="OnBackClick"/>
+            <c:OutlinedLabel Grid.Column="1" Text="Scegli la playlist"
+                             FontSize="{DynamicResource FontTitle}"
+                             HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Button Grid.Column="2" Text="Indietro" Style="{StaticResource PillSecondarySmall}"
+                    Opacity="0" IsEnabled="False" InputTransparent="True"/>
         </Grid>
 
-        <Button
-            x:Name="btn_back"
-            Text="Indietro"
-            FontSize="30"
-            TextColor="#FFD1C7"
-            FontFamily="DoyleRegular"
-            Clicked="OnBackClick"
-            HorizontalOptions="Start"
-            VerticalOptions="End"
-            BackgroundColor="Black"
-            BorderWidth="5"
-            CornerRadius="12"
-            Margin="0,300,0,0"/>
-    </VerticalStackLayout>
+        <Grid x:Name="covers_grid" Grid.Row="1"
+              MaximumWidthRequest="1700" HorizontalOptions="Fill"
+              ColumnSpacing="20" ColumnDefinitions="*,*,*,*" RowDefinitions="*">
+
+            <Grid x:Name="card_80" Grid.Column="0" VerticalOptions="Center" Padding="6">
+                <Grid x:Name="cell_80" RowDefinitions="*,Auto,Auto,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Ellipse Fill="Black" Margin="8,8,0,0"/>
+                        <Border Margin="0,0,8,8" StrokeShape="Ellipse" Stroke="Black" StrokeThickness="6" Padding="0" BackgroundColor="White">
+                            <ImageButton x:Name="btn_k80" ClassId="k_80" Source="cover_80.png" Aspect="AspectFill"
+                                         BorderWidth="0" HorizontalOptions="Center" VerticalOptions="Center"
+                                         Clicked="OnChoseClick"/>
+                        </Border>
+                    </Grid>
+                    <Label x:Name="lbl_80" Grid.Row="1" Text="Anni '80" Style="{StaticResource KaraSubtitle}"
+                           FontSize="{DynamicResource FontLarge}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    <Button x:Name="btn_play80" ClassId="k_80" Grid.Row="2" Text="Gioca"
+                            Style="{StaticResource PillPrimarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnChoseClick"/>
+                    <Button x:Name="btn_listk80" ClassId="k_80" Grid.Row="3" Text="Lista brani"
+                            Style="{StaticResource PillSecondarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnSongListClick"/>
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="card_90" Grid.Column="1" VerticalOptions="Center" Padding="6" Opacity="0.45">
+                <Grid x:Name="cell_90" RowDefinitions="*,Auto,Auto,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Ellipse Fill="Black" Margin="8,8,0,0"/>
+                        <Border Margin="0,0,8,8" StrokeShape="Ellipse" Stroke="Black" StrokeThickness="6" Padding="0" BackgroundColor="White">
+                            <ImageButton x:Name="btn_k90" ClassId="k_90" Source="cover_90.png" Aspect="AspectFill"
+                                         BorderWidth="0" HorizontalOptions="Center" VerticalOptions="Center"
+                                         Clicked="OnChoseClick" IsEnabled="False"/>
+                        </Border>
+                    </Grid>
+                    <Label x:Name="lbl_90" Grid.Row="1" Text="Anni '90" Style="{StaticResource KaraSubtitle}"
+                           FontSize="{DynamicResource FontLarge}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    <Button x:Name="btn_play90" ClassId="k_90" Grid.Row="2" Text="Presto"
+                            Style="{StaticResource PillPrimarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnChoseClick" IsEnabled="False"/>
+                    <Button x:Name="btn_listk90" ClassId="k_90" Grid.Row="3" Text="Lista brani"
+                            Style="{StaticResource PillSecondarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnSongListClick" IsEnabled="False"/>
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="card_2000" Grid.Column="2" VerticalOptions="Center" Padding="6">
+                <Grid x:Name="cell_2000" RowDefinitions="*,Auto,Auto,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Ellipse Fill="Black" Margin="8,8,0,0"/>
+                        <Border Margin="0,0,8,8" StrokeShape="Ellipse" Stroke="Black" StrokeThickness="6" Padding="0" BackgroundColor="White">
+                            <ImageButton x:Name="btn_k2000" ClassId="k_2000" Source="cover_2000.png" Aspect="AspectFill"
+                                         BorderWidth="0" HorizontalOptions="Center" VerticalOptions="Center"
+                                         Clicked="OnChoseClick"/>
+                        </Border>
+                    </Grid>
+                    <Label x:Name="lbl_2000" Grid.Row="1" Text="Anni 2000" Style="{StaticResource KaraSubtitle}"
+                           FontSize="{DynamicResource FontLarge}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    <Button x:Name="btn_play2000" ClassId="k_2000" Grid.Row="2" Text="Gioca"
+                            Style="{StaticResource PillPrimarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnChoseClick"/>
+                    <Button x:Name="btn_listk2000" ClassId="k_2000" Grid.Row="3" Text="Lista brani"
+                            Style="{StaticResource PillSecondarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnSongListClick"/>
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="card_disney" Grid.Column="3" VerticalOptions="Center" Padding="6">
+                <Grid x:Name="cell_disney" RowDefinitions="*,Auto,Auto,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Ellipse Fill="Black" Margin="8,8,0,0"/>
+                        <Border Margin="0,0,8,8" StrokeShape="Ellipse" Stroke="Black" StrokeThickness="6" Padding="0" BackgroundColor="White">
+                            <ImageButton x:Name="btn_kdisney" ClassId="k_disney" Source="cover_disney.png" Aspect="AspectFill"
+                                         BorderWidth="0" HorizontalOptions="Center" VerticalOptions="Center"
+                                         Clicked="OnChoseClick"/>
+                        </Border>
+                    </Grid>
+                    <Label x:Name="lbl_disney" Grid.Row="1" Text="Disney" Style="{StaticResource KaraSubtitle}"
+                           FontSize="{DynamicResource FontLarge}" FontFamily="Disney"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    <Button x:Name="btn_playdisney" ClassId="k_disney" Grid.Row="2" Text="Gioca"
+                            Style="{StaticResource PillPrimarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnChoseClick"/>
+                    <Button x:Name="btn_listkdisney" ClassId="k_disney" Grid.Row="3" Text="Lista brani"
+                            Style="{StaticResource PillSecondarySmall}"
+                            HorizontalOptions="Fill" Clicked="OnSongListClick"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
 </ContentPage>

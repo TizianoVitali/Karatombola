@@ -1,53 +1,56 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Karatombola.Pages.ModalPage">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Karatombola.Controls"
+             x:Class="Karatombola.Pages.ModalPage"
+             Style="{StaticResource KaraPage}"
+             Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="100, 100">
-        <VerticalStackLayout.Background>
-            <LinearGradientBrush>
-                <GradientStop Color="#FFF7AD"
-                              Offset="0.1"/>
-                <GradientStop Color="#FFA9F9"
-                              Offset="1.0"/>
-            </LinearGradientBrush>
-        </VerticalStackLayout.Background>
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="20"
+          MaximumWidthRequest="1300"
+          HorizontalOptions="Fill">
 
-        <Label Text="Cronologia brani estratti"
-               FontSize="80"
-               FontFamily="BriceBlack"
-               HorizontalOptions="Center"/>
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="24">
+            <Button x:Name="btn_back"
+                    Text="Chiudi"
+                    Style="{StaticResource PillSecondarySmall}"
+                    Clicked="OnCloseModalClicked"
+                    VerticalOptions="Center"/>
+            <c:OutlinedLabel Grid.Column="1"
+                             Text="Cronologia"
+                             FontSize="{DynamicResource FontLarge}"
+                             StrokeWidth="{DynamicResource OutlineWidth}"
+                             ShadowOffset="{DynamicResource ShadowOffset}"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"/>
+            <!-- Colonna fittizia per centrare il titolo rispetto al bottone -->
+            <BoxView Grid.Column="2" Color="Transparent" WidthRequest="{Binding Source={x:Reference btn_back}, Path=Width}"/>
+        </Grid>
 
-        <ScrollView HeightRequest="950"
-                    WidthRequest="1400"
-                    Margin="0,80,0,40">
-            <CollectionView x:Name="PlayedSongsCollectionView">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <StackLayout Padding="10"
-                                     Orientation="Horizontal">
-                            <Label Text="{Binding Id}"
-                                   FontSize="40"
-                                   WidthRequest="80"/>
-                            <Label Text="{Binding Title}"
-                                   FontSize="40"/>
-                        </StackLayout>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </ScrollView>
+        <Border Grid.Row="1" Style="{StaticResource DarkPanel}" Padding="0,16">
+            <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                <Grid ColumnDefinitions="0.7*,3*,2*" ColumnSpacing="16" Padding="32,0">
+                    <Label Text="N." FontFamily="BriceBlack" TextColor="{StaticResource AccentYellow}" FontSize="{DynamicResource FontSmall}"/>
+                    <Label Text="TITOLO" Grid.Column="1" FontFamily="BriceBlack" TextColor="{StaticResource AccentYellow}" FontSize="{DynamicResource FontSmall}"/>
+                    <Label Text="ARTISTA" Grid.Column="2" FontFamily="BriceBlack" TextColor="{StaticResource AccentYellow}" FontSize="{DynamicResource FontSmall}"/>
+                </Grid>
 
-        <Button
-            x:Name="btn_back"
-            Text="Chiudi"
-            FontSize="50"
-            TextColor="#FFD1C7"
-            FontFamily="DoyleRegular"
-            Clicked="OnCloseModalClicked"
-            HorizontalOptions="Center"
-            VerticalOptions="End"
-            BackgroundColor="Black"
-            BorderWidth="5"
-            CornerRadius="12"/>
-    </VerticalStackLayout>
+                <CollectionView x:Name="PlayedSongsCollectionView" Grid.Row="1">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="0.7*,3*,2*" ColumnSpacing="16" Padding="32,8"
+                                  BackgroundColor="{Binding RowColor}">
+                                <Label Text="{Binding Id}" Style="{StaticResource DarkPanelText}" TextColor="{Binding TextColor}"/>
+                                <Label Text="{Binding Title}" Grid.Column="1" Style="{StaticResource DarkPanelText}" TextColor="{Binding TextColor}" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding ArtistDisplay}" Grid.Column="2" Style="{StaticResource DarkPanelText}" TextColor="{Binding TextColor}"
+                                       LineBreakMode="TailTruncation"
+                                       IsVisible="{Binding HasArtist}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+    </Grid>
 </ContentPage>
